@@ -1,0 +1,1 @@
+Each glyph (letter) drawing operation in a PDF document is represented by the ```Letter``` class in PdfPig.
