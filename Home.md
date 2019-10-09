@@ -1,5 +1,3 @@
-# PdfPig Wiki #
-
 This wiki contains more detail on various aspects of the public API and the PDF document format.
 
 ## Getting Started ##
@@ -49,8 +47,11 @@ The resulting bytes are a valid PDF document and can be saved to the file system
 
 More details on the API can be found here.
 
+* [PdfDocument](https://github.com/UglyToad/PdfPig/wiki/PdfDocument)
 * [Letters](https://github.com/UglyToad/PdfPig/wiki/Letters)
 * [Document Creation](https://github.com/UglyToad/PdfPig/wiki/Document-Creation)
+
+Additional automated documentation from doc-comments can be found on [DotNetApis](http://dotnetapis.com/pkg/PdfPig/0.0.9).
 
 ## Release Notes ##
 
