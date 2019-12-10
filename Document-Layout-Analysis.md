@@ -9,7 +9,11 @@ TO DO
 TO DO
 
 # [Page segmenters](https://github.com/BobLd/PdfPig/blob/master/src/UglyToad.PdfPig/DocumentLayoutAnalysis/IPageSegmenter.cs)
-TO DO
+Page segmenters deal with the task of finding block of text in a page. 3 different methods are currently available:
+- Default method
+- Recursive XY Cut algorithm – a top-down method
+- Docstrum with bounding boxes – a bottom-up method
+
 ## Default method
 TO DO
 
