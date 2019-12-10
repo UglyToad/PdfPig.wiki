@@ -81,3 +81,46 @@ var blocks = RecursiveXYCut.Instance.GetBlocks(words,
 
 ### Results
 TO DO
+
+## Docstrum with bounding boxes method
+### Description
+TO DO
+### References
+TO DO
+### Usage
+#### Simple case
+```
+using (var document = PdfDocument.Open(@"document.pdf"))
+{
+	for (var i = 0; i < document.NumberOfPages; i++)
+	{
+		var page = document.GetPage(i + 1);
+		var words = page.GetWords();
+
+		// Use default parameters
+		// - within line angle is set to [-30, +30] degree (horizontal angle)
+		// - between lines angle is set to [-135, -45] degree (vertcal angle)
+		// - between line multiplier is 1.3
+		var blocks = DocstrumBoundingBoxes.Instance.GetBlocks(words);
+
+		foreach (var block in blocks)
+		{
+			// Do something
+		}
+	}
+}
+
+```
+#### Advanced case
+The method can be tailored by providing a __within line angle__, a __between lines angle__ and a __between line multiplier__:
+- Here, the within line angle is set to [--45, +45] degree (horizontal angle), the between lines angle is set to [-170, -35] degree (vertcal angle) and the between line multiplier is 1.5:
+
+```
+var blocks = DocstrumBoundingBoxes.Instance.GetBlocks(words,
+                    new DocstrumBoundingBoxes.AngleBounds(-45, 45),
+		    new DocstrumBoundingBoxes.AngleBounds(-170, -35),
+		    1.5);
+```
+
+### Results
+To do
