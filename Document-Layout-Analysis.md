@@ -19,30 +19,61 @@ _The recursive X-Y cut is a top-down page segmentation technique that decomposes
 
 The algorithm works in a top-down manner because it starts at the page level, then scan it from left to right to find a large enough gap between words. Once the gap is found, a vertical cut is made at this level and the page is now separated in two blocks. Then the algorithm start scanning from bottom to top each block in order to find a large enough gap, and once it is found, a horizontal cut is made. This 2-step process is repeated until no cut is possible.
 
+The height and width of the dominant font are used to decide vertical and horizontal gap sizes. A minimum block width can also be used to filter small blocks.
+
 Once all blocks are discovered, lines of text are simply created by grouping words by their bottom coordinate and ordering them from left to right.
+
+The default implementation will use the mode of the height and width of the letters in the block as relevant gap size. The minimum block width is 0 (no minimum).
 
 ### References
 - https://en.wikipedia.org/wiki/Recursive_X-Y_cut
 - [_Recursive X-Y Cut using Bounding Boxes of Connected Components_](https://www.researchgate.net/publication/220860850_Recursive_X-Y_cut_using_bounding_boxes_of_connected_components) by Jaekyu Ha, Robert M.Haralick and Ihsin T. Phillips
 
 ### Usage
+#### Simple case
 ```
-                using (var document = PdfDocument.Open(pdfPath))
-                {
-                    for (var i = 0; i < document.NumberOfPages; i++)
-                    {
-                        var page = document.GetPage(i + 1);
-                        var words = page.GetWords();
+using (var document = PdfDocument.Open(“document.pdf”))
+{
+	for (var i = 0; i < document.NumberOfPages; i++)
+	{
+		var page = document.GetPage(i + 1);
+		var words = page.GetWords();
+		
+		// Use default parameters
+		// - mode of letters' height and width used as gap size
+		// - no minimum block width 
+		var blocks = RecursiveXYCut.Instance.GetBlocks(words);
 
-                        var blocks = RecursiveXYCut.Instance.GetBlocks(words);
+		foreach (var block in blocks)
+		{
+			// Do something
+		}
+	}
+}
+```
+#### Advanced cases
+The method can be tailored by providing a __minimum block width__, and __horizontal and vertical gap sizes/functions__:
 
-                        foreach (var block in blocks)
-                        {
-                            // Do something
-                        }
-                    }
-                }
+- Minimum block width is set to 1/3 of page width:
+```
+var blocks = RecursiveXYCut.Instance.GetBlocks(words, page.Width / 3m);
+```
+- Average of the page letters' height and width is used as gap size (the values won’t change), and minimum block width is set to 1/3 of page width:
+```
+var blocks = RecursiveXYCut.Instance.GetBlocks(words,
+                    page.Width / 3m,
+                    page.Letters.Average(l => l.GlyphRectangle.Width),
+                    page.Letters.Average(l => l.GlyphRectangle.Height));
 ```
 
+- A function that will be applied to each block letters’ height and width can also be provided. Here we use the average and minimum block width is set to 1/3 of page width:
 
+```
+var blocks = RecursiveXYCut.Instance.GetBlocks(words,
+                    page.Width / 3m,
+                    width => width.Average(),
+                    height => height.Average());
+```
 
+### Results
+TO DO
