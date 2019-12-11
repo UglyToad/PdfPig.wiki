@@ -50,8 +50,9 @@ More details on the API can be found here.
 * [PdfDocument](https://github.com/UglyToad/PdfPig/wiki/PdfDocument)
 * [Letters](https://github.com/UglyToad/PdfPig/wiki/Letters)
 * [Document Creation](https://github.com/UglyToad/PdfPig/wiki/Document-Creation)
+* [Document Layout Analysis](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis)
 
-Additional automated documentation from doc-comments can be found on [DotNetApis](http://dotnetapis.com/pkg/PdfPig/0.0.9).
+Additional automated documentation from doc-comments can be found on [DotNetApis](http://dotnetapis.com/pkg/PdfPig/0.0.10).
 
 ## Release Notes ##
 
