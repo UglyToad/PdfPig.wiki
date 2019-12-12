@@ -1,0 +1,129 @@
+TO DO
+
+# PageXml
+## Description
+TO DO
+
+## References
+- http://www.primaresearch.org/tools
+- https://github.com/PRImA-Research-Lab/PAGE-XML
+
+## Usage
+Using the `DefaultWordExtractor` and `RecursiveXYCut`:
+
+```
+PageXmlTextExporter pageXmlTextExporter = new PageXmlTextExporter(
+	DefaultWordExtractor.Instance,
+	RecursiveXYCut.Instance);
+
+using (var document = PdfDocument.Open(@"document.pdf"))
+{
+	for (var i = 0; i < document.NumberOfPages; i++)
+	{
+		var page = document.GetPage(i + 1);
+
+		// Convert page to text
+		string xml = pageXmlTextExporter.Get(page);
+
+		// Save text to an xml file
+		File.WriteAllText("document.pagexml.xml", xml);
+	}
+}
+```
+
+## Results
+TO DO
+
+# AltoXml
+## Description
+_ALTO (Analyzed Layout and Text Object) is an open XML Schema developed by the EU-funded project called METAe.
+The standard was initially developed for the description of text OCR and layout information of pages for digitized material. The goal was to describe the layout and text in a form to be able to reconstruct the original appearance based on the digitized information - similar to the approach of a lossless image saving operation._ – [Wikipedia](https://en.wikipedia.org/wiki/ALTO_(XML))
+
+## References
+- https://www.loc.gov/standards/alto/
+- https://github.com/altoxml
+- https://en.wikipedia.org/wiki/ALTO_(XML)
+
+## Usage
+Using the `NearestNeighbourWordExtractor` and `DocstrumBoundingBoxes`:
+
+```
+AltoXmlTextExporter altoXmlTextExporter = new AltoXmlTextExporter(
+	NearestNeighbourWordExtractor.Instance,
+	DocstrumBoundingBoxes.Instance);
+
+using (var document = PdfDocument.Open(@"document.pdf"))
+{
+	for (var i = 0; i < document.NumberOfPages; i++)
+	{
+		var page = document.GetPage(i + 1);
+
+		// Convert page to text
+		string xml = altoXmlTextExporter.Get(page);
+
+		// Save text to an xml file
+		File.WriteAllText("document.altoxml.xml", xml);
+	}
+}
+```
+
+## Results
+TO DO
+
+# hOCR
+## Description
+_hOCR is an open standard of data representation for formatted text obtained from optical character recognition (OCR). The definition encodes text, style, layout information, recognition confidence metrics and other information using Extensible Markup Language (XML) in the form of Hypertext Markup Language (HTML) or XHTML._ – [Wikipedia](https://en.wikipedia.org/wiki/HOCR)
+
+## References
+- http://kba.cloud/hocr-spec/1.2/
+- https://github.com/kba/hocr-spec
+- https://en.wikipedia.org/wiki/HOCR
+- https://github.com/kba/hocrjs
+
+## Usage
+### Simple case
+Using the `DefaultWordExtractor` and `DocstrumBoundingBoxes`:
+
+```
+HOcrTextExporter hocrTextExporter = new HOcrTextExporter(
+	DefaultWordExtractor.Instance,
+	DocstrumBoundingBoxes.Instance);
+
+using (var document = PdfDocument.Open(@"document.pdf"))
+{
+	for (var i = 0; i < document.NumberOfPages; i++)
+	{
+		var page = document.GetPage(i + 1);
+
+		// Convert page to text
+		string html = hocrTextExporter.Get(page);
+
+		// Save text to an html file
+		File.WriteAllText("document.hocr.html", html);
+	}
+}
+```
+
+### Advanced cases
+Using the `DefaultWordExtractor` and `DocstrumBoundingBoxes` and adding the reference to the __hocrjs__ script. More on hocrjs [here](https://github.com/kba/hocrjs):
+```
+HOcrTextExporter hocrTextExporter = new HOcrTextExporter(
+	DefaultWordExtractor.Instance,
+	DocstrumBoundingBoxes.Instance);
+
+using (var document = PdfDocument.Open(@"document.pdf"))
+{
+	for (var i = 0; i < document.NumberOfPages; i++)
+	{
+		var page = document.GetPage(i + 1);
+
+		// Convert page to text, adding a reference to hocrjs script
+		string html = hocrTextExporter.Get(page, useHocrjs: true);
+
+		// Save text to an html file
+		File.WriteAllText("document.hocr.html", html);
+	}
+}
+```
+## Results
+TO DO
