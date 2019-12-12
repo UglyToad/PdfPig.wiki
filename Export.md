@@ -1,9 +1,9 @@
 Text exporters deal with the task of transforming a pdf page, into a text representation. 3 different formats are currently available:
-- PageXml
-- Alto xml
-- hOcr
+- PAGE (xml format)
+- ALTO (xml format)
+- hOcr (html format)
 
-# [PageXml](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig/Export/PageXmlTextExporter.cs)
+# [PAGE](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig/Export/PageXmlTextExporter.cs)
 ## Description
 TO DO
 
@@ -14,7 +14,7 @@ TO DO
 ## Usage
 Using the `DefaultWordExtractor` and `RecursiveXYCut`:
 
-```
+```csharp
 PageXmlTextExporter pageXmlTextExporter = new PageXmlTextExporter(
 	DefaultWordExtractor.Instance,
 	RecursiveXYCut.Instance);
@@ -37,7 +37,7 @@ using (var document = PdfDocument.Open(@"document.pdf"))
 ## Results
 TO DO
 
-# [AltoXml](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig/Export/HOcrTextExporter.cs)
+# [ALTO](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig/Export/HOcrTextExporter.cs)
 ## Description
 _ALTO (Analyzed Layout and Text Object) is an open XML Schema developed by the EU-funded project called METAe.
 The standard was initially developed for the description of text OCR and layout information of pages for digitized material. The goal was to describe the layout and text in a form to be able to reconstruct the original appearance based on the digitized information - similar to the approach of a lossless image saving operation._ – [Wikipedia](https://en.wikipedia.org/wiki/ALTO_(XML))
@@ -50,7 +50,7 @@ The standard was initially developed for the description of text OCR and layout 
 ## Usage
 Using the `NearestNeighbourWordExtractor` and `DocstrumBoundingBoxes`:
 
-```
+```csharp
 AltoXmlTextExporter altoXmlTextExporter = new AltoXmlTextExporter(
 	NearestNeighbourWordExtractor.Instance,
 	DocstrumBoundingBoxes.Instance);
@@ -87,7 +87,7 @@ _hOCR is an open standard of data representation for formatted text obtained fro
 ### Simple case
 Using the `DefaultWordExtractor` and `DocstrumBoundingBoxes`:
 
-```
+```csharp
 HOcrTextExporter hocrTextExporter = new HOcrTextExporter(
 	DefaultWordExtractor.Instance,
 	DocstrumBoundingBoxes.Instance);
@@ -107,9 +107,10 @@ using (var document = PdfDocument.Open(@"document.pdf"))
 }
 ```
 
-### Advanced cases
+### Advanced case
 Using the `DefaultWordExtractor` and `DocstrumBoundingBoxes` and adding the reference to the __hocrjs__ script (more on hocrjs [here](https://github.com/kba/hocrjs)):
-```
+
+```csharp
 HOcrTextExporter hocrTextExporter = new HOcrTextExporter(
 	DefaultWordExtractor.Instance,
 	DocstrumBoundingBoxes.Instance);
