@@ -1,7 +1,7 @@
 Text exporters deal with the task of transforming a pdf page, into a text representation, while keeping as much information about the layout as possible. 3 different formats are currently available:
-- [PAGE](https://github.com/UglyToad/PdfPig/wiki/Export#page) (xml format)
-- [ALTO](https://github.com/UglyToad/PdfPig/wiki/Export#alto) (xml format)
-- [hOcr](https://github.com/UglyToad/PdfPig/wiki/Export#hocr) (html format)
+- [__PAGE__](https://github.com/UglyToad/PdfPig/wiki/Export#page) (xml format)
+- [__ALTO__](https://github.com/UglyToad/PdfPig/wiki/Export#alto) (xml format)
+- [__hOcr__](https://github.com/UglyToad/PdfPig/wiki/Export#hocr) (html format)
 
 # [PAGE](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig/Export/PageXmlTextExporter.cs)
 ## Description
