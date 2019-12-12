@@ -16,7 +16,7 @@ TO DO
 TO DO
 
 ### Usage
-```
+```csharp
 using (var document = PdfDocument.Open(@"document.pdf"))
 {
 	for (var i = 0; i < document.NumberOfPages; i++)
@@ -47,7 +47,7 @@ Page segmenters deal with the task of finding block of text in a page. 3 differe
 This method returns one single block, containing all words in the page.
 
 ### Usage
-```
+```csharp
 var blocks = DefaultPageSegmenter.Instance.GetBlocks(words);
 ```
 
@@ -69,7 +69,7 @@ The default implementation will use the mode of the height and width of the lett
 
 ### Usage
 #### Simple case
-```
+```csharp
 using (var document = PdfDocument.Open(“document.pdf”))
 {
 	for (var i = 0; i < document.NumberOfPages; i++)
@@ -89,15 +89,16 @@ using (var document = PdfDocument.Open(“document.pdf”))
 	}
 }
 ```
+
 #### Advanced cases
 The method can be tailored by providing a __minimum block width__, and __horizontal and vertical gap sizes/functions__:
 
 - Minimum block width is set to 1/3 of page width:
-```
+```csharp
 var blocks = RecursiveXYCut.Instance.GetBlocks(words, page.Width / 3m);
 ```
 - Average of the page letters' height and width is used as gap size (the values won’t change), and minimum block width is set to 1/3 of page width:
-```
+```csharp
 var blocks = RecursiveXYCut.Instance.GetBlocks(words,
                     page.Width / 3m,
                     page.Letters.Average(l => l.GlyphRectangle.Width),
@@ -106,7 +107,7 @@ var blocks = RecursiveXYCut.Instance.GetBlocks(words,
 
 - A function that will be applied to each block letters’ height and width can also be provided. Here we use the average and minimum block width is set to 1/3 of page width:
 
-```
+```csharp
 var blocks = RecursiveXYCut.Instance.GetBlocks(words,
                     page.Width / 3m,
                     width => width.Average(),
@@ -136,7 +137,7 @@ This implementation loosely follows these steps, using only a subset them, as we
 
 ### Usage
 #### Simple case
-```
+```csharp
 using (var document = PdfDocument.Open(@"document.pdf"))
 {
 	for (var i = 0; i < document.NumberOfPages; i++)
@@ -162,7 +163,7 @@ using (var document = PdfDocument.Open(@"document.pdf"))
 The method can be tailored by providing a __within line angle__, a __between lines angle__ and a __between line multiplier__:
 - Here, the within line angle is set to [-45, +45] degree (horizontal angle), the between lines angle is set to [-170, -35] degree (vertcal angle) and the between line multiplier is 1.5:
 
-```
+```csharp
 var blocks = DocstrumBoundingBoxes.Instance.GetBlocks(words,
                     new DocstrumBoundingBoxes.AngleBounds(-45, 45),
 		    new DocstrumBoundingBoxes.AngleBounds(-170, -35),
