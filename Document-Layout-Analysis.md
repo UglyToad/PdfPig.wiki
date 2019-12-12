@@ -84,9 +84,22 @@ TO DO
 
 ## Docstrum with bounding boxes method
 ### Description
-TO DO
+Paraphrasing the abstract of the original paper, _the document spectrum (or docstrum) is a method for structural page layout analysis based on bottom-up, nearest-neighbour clustering of page components. The method yields an accurate within-line, and between-line spacings and locates text lines and text blocks._
+
+A description of the original algorithm’s steps can be found on the [Wikipedia page]( https://en.wikipedia.org/wiki/Document_layout_analysis#Example_of_a_bottom_up_approach).
+
+This implementation loosely follows these steps, using only a subset them, as we don’t start from an image but from the document itself and don’t need to estimate the skew. It works in a bottom-up fashion, starting at word level:
+1. Estimate in line and between line spacing
+   - Within-line distance
+   - Between-line distance
+2. Find lines of text
+3. Find blocks of text
+4. Merge overlapping blocks - might happen in certain conditions, e.g. justified text.
+
 ### References
-TO DO
+- https://en.wikipedia.org/wiki/Document_layout_analysis#Example_of_a_bottom_up_approach
+- [_The Document Spectrum for Page Layout Analysis_](https://dl.acm.org/citation.cfm?id=628542) by Lawrence O’Gorman
+
 ### Usage
 #### Simple case
 ```
@@ -113,7 +126,7 @@ using (var document = PdfDocument.Open(@"document.pdf"))
 ```
 #### Advanced case
 The method can be tailored by providing a __within line angle__, a __between lines angle__ and a __between line multiplier__:
-- Here, the within line angle is set to [--45, +45] degree (horizontal angle), the between lines angle is set to [-170, -35] degree (vertcal angle) and the between line multiplier is 1.5:
+- Here, the within line angle is set to [-45, +45] degree (horizontal angle), the between lines angle is set to [-170, -35] degree (vertcal angle) and the between line multiplier is 1.5:
 
 ```
 var blocks = DocstrumBoundingBoxes.Instance.GetBlocks(words,
