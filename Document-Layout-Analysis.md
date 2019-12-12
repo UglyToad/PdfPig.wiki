@@ -2,22 +2,56 @@ _In computer vision, document layout analysis is the process of identifying and 
 
 In our case, we are using the pdf document itself instead of image representation.
 
-# Word extractors
+# [Word extractors](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig/Util/IWordExtractor.cs)
+Word extractors deal with the task of building words using letters in a page. 2 different methods are currently available:
+- Default method
+- Nearest Neighbour
+
+## [Default method](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig/Util/DefaultWordExtractor.cs)
 TO DO
 
-## Nearest Neighbour method
+## [Nearest Neighbour method](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig/DocumentLayoutAnalysis/NearestNeighbourWordExtractor%20.cs)
+
+### Description
+TO DO
+
+### Usage
+```
+using (var document = PdfDocument.Open(@"document.pdf"))
+{
+	for (var i = 0; i < document.NumberOfPages; i++)
+	{
+		var page = document.GetPage(i + 1);
+
+		var words = page.GetWords(NearestNeighbourWordExtractor.Instance);
+
+		foreach (var word in words)
+		{
+			// Do something
+		}
+	}
+}
+```
+
+### Results
 TO DO
 
 # [Page segmenters](https://github.com/BobLd/PdfPig/blob/master/src/UglyToad.PdfPig/DocumentLayoutAnalysis/IPageSegmenter.cs)
 Page segmenters deal with the task of finding block of text in a page. 3 different methods are currently available:
 - Default method
-- Recursive XY Cut algorithm – a top-down method
-- Docstrum with bounding boxes – a bottom-up method
+- Recursive XY Cut – a top-down method
+- Docstrum for bounding boxes – a bottom-up method
 
-## Default method
-TO DO
+## [Default method](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig/DocumentLayoutAnalysis/DefaultPageSegmenter.cs)
+### Description
+This method returns one single block, containing all words in the page.
 
-## Recursive XY Cut method
+### Usage
+```
+var blocks = DefaultPageSegmenter.Instance.GetBlocks(words);
+```
+
+## [Recursive XY Cut method](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig/DocumentLayoutAnalysis/RecursiveXYCut.cs)
 ### Description
 _The recursive X-Y cut is a top-down page segmentation technique that decomposes a document image recursively into a set of rectangular blocks._ – Wikipedia
 
@@ -27,7 +61,7 @@ The height and width of the dominant font are used to decide vertical and horizo
 
 Once all blocks are discovered, lines of text are simply created by grouping words by their bottom coordinate and ordering them from left to right.
 
-The default implementation will use the mode of the height and width of the letters in the block as relevant gap size. The minimum block width is 0 (no minimum).
+The default implementation will use the mode of the height and width of the letters in each block as relevant gap sizes. The minimum block width is 0 (no minimum).
 
 ### References
 - https://en.wikipedia.org/wiki/Recursive_X-Y_cut
@@ -82,7 +116,7 @@ var blocks = RecursiveXYCut.Instance.GetBlocks(words,
 ### Results
 TO DO
 
-## Docstrum with bounding boxes method
+## [Docstrum for bounding boxes method](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig/DocumentLayoutAnalysis/DocstrumBoundingBoxes.cs)
 ### Description
 Paraphrasing the abstract of the original paper, _the document spectrum (or docstrum) is a method for structural page layout analysis based on bottom-up, nearest-neighbour clustering of page components. The method yields an accurate within-line, and between-line spacings and locates text lines and text blocks._
 
@@ -136,4 +170,4 @@ var blocks = DocstrumBoundingBoxes.Instance.GetBlocks(words,
 ```
 
 ### Results
-To do
+TO DO
