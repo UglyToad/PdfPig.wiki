@@ -2,15 +2,17 @@ Each glyph (letter) drawing operation in a PDF document is represented by the ``
 
 To get the letters from the first page of a document you can use this code:
 
-    using UglyToad.PdfPig;
-    using UglyToad.PdfPig.Content;
-    
-    using (var document = PdfDocument.Open("my-document.pdf"))
-    {
-        var page = document.GetPage(1);
+```csharp
+using UglyToad.PdfPig;
+using UglyToad.PdfPig.Content;
 
-        IReadOnlyList<Letter> letters = page.Letters;
-    }
+using (var document = PdfDocument.Open("my-document.pdf"))
+{
+	var page = document.GetPage(1);
+
+	IReadOnlyList<Letter> letters = page.Letters;
+}
+```
 
 ## Size ##
 
