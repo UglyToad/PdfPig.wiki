@@ -1,14 +1,14 @@
 _In computer vision, document layout analysis is the process of identifying and categorizing the regions of interest in the scanned image of a text document. A reading system requires the __segmentation of text zones__ from __non-textual ones__ and the arrangement in their correct __reading order__. Detection and __labeling of the different zones__ (or blocks) as text body, illustrations, math symbols, and tables embedded in a document is called geometric layout analysis. But text zones play different logical roles inside the document (titles, captions, footnotes, etc.) and this kind of __semantic labeling__ is the scope of the logical layout analysis._ – [Wikipedia](https://en.wikipedia.org/wiki/Document_layout_analysis)
 
 In our case, we are using the pdf document itself instead of image representation. The following categories of tools are available:
-- [Word extractors](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis#word-extractors)
-- [Page segmenters](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis#page-segmenters)
+- [__Word extractors__](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis#word-extractors)
+- [__Page segmenters__](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis#page-segmenters)
 
 
 # [Word extractors](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig/Util/IWordExtractor.cs)
 Word extractors deal with the task of building words using letters in a page. 2 different methods are currently available:
-- [Default method](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis#default-method)
-- [Nearest Neighbour](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis#nearest-neighbour-method)
+- [__Default method__](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis#default-method)
+- [__Nearest Neighbour__](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis#nearest-neighbour-method)
 
 ## [Default method](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig/Util/DefaultWordExtractor.cs)
 TO DO
@@ -41,9 +41,9 @@ TO DO
 
 # [Page segmenters](https://github.com/BobLd/PdfPig/blob/master/src/UglyToad.PdfPig/DocumentLayoutAnalysis/IPageSegmenter.cs)
 Page segmenters deal with the task of finding block of text in a page. 3 different methods are currently available:
-- [Default method](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis#default-method-1)
-- [Recursive XY Cut – a top-down method](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis#recursive-xy-cut-method)
-- [Docstrum for bounding boxes – a bottom-up method](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis#docstrum-for-bounding-boxes-method)
+- [__Default method__](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis#default-method-1)
+- [__Recursive XY Cut__](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis#recursive-xy-cut-method) – a top-down method
+- [__Docstrum for bounding boxes__](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis#docstrum-for-bounding-boxes-method) – a bottom-up method
 
 ## [Default method](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig/DocumentLayoutAnalysis/DefaultPageSegmenter.cs)
 ### Description
