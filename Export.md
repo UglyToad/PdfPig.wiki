@@ -1,6 +1,9 @@
-TO DO
+Text exporters deal with the task of transforming a pdf page, into a text representation. 3 different formats are currently available:
+- PageXml
+- Alto xml
+- hOcr
 
-# PageXml
+# [PageXml](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig/Export/PageXmlTextExporter.cs)
 ## Description
 TO DO
 
@@ -34,7 +37,7 @@ using (var document = PdfDocument.Open(@"document.pdf"))
 ## Results
 TO DO
 
-# AltoXml
+# [AltoXml](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig/Export/HOcrTextExporter.cs)
 ## Description
 _ALTO (Analyzed Layout and Text Object) is an open XML Schema developed by the EU-funded project called METAe.
 The standard was initially developed for the description of text OCR and layout information of pages for digitized material. The goal was to describe the layout and text in a form to be able to reconstruct the original appearance based on the digitized information - similar to the approach of a lossless image saving operation._ – [Wikipedia](https://en.wikipedia.org/wiki/ALTO_(XML))
@@ -70,7 +73,7 @@ using (var document = PdfDocument.Open(@"document.pdf"))
 ## Results
 TO DO
 
-# hOCR
+# [hOCR](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig/Export/HOcrTextExporter.cs)
 ## Description
 _hOCR is an open standard of data representation for formatted text obtained from optical character recognition (OCR). The definition encodes text, style, layout information, recognition confidence metrics and other information using Extensible Markup Language (XML) in the form of Hypertext Markup Language (HTML) or XHTML._ – [Wikipedia](https://en.wikipedia.org/wiki/HOCR)
 
@@ -105,7 +108,7 @@ using (var document = PdfDocument.Open(@"document.pdf"))
 ```
 
 ### Advanced cases
-Using the `DefaultWordExtractor` and `DocstrumBoundingBoxes` and adding the reference to the __hocrjs__ script. More on hocrjs [here](https://github.com/kba/hocrjs):
+Using the `DefaultWordExtractor` and `DocstrumBoundingBoxes` and adding the reference to the __hocrjs__ script (more on hocrjs [here](https://github.com/kba/hocrjs)):
 ```
 HOcrTextExporter hocrTextExporter = new HOcrTextExporter(
 	DefaultWordExtractor.Instance,
