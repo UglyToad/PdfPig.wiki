@@ -137,6 +137,8 @@ This implementation loosely follows these steps, using only a subset them, as we
 ### References
 - https://en.wikipedia.org/wiki/Document_layout_analysis#Example_of_a_bottom_up_approach
 - [_The Document Spectrum for Page Layout Analysis_](https://dl.acm.org/citation.cfm?id=628542) by Lawrence O’Gorman
+- [_Document Structure and Layout Analysis_](https://www.researchgate.net/publication/226300537_Document_Structure_and_Layout_Analysis) by Anoop M. Namboodiri and Anil K. Jain
+- [_Document Layout Analysis_](http://inside.mines.edu/~whoff/courses/EENG510/projects/2015/Hoch.pdf) by Garrett Hoch
 
 ### Usage
 #### Simple case
