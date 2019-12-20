@@ -3,7 +3,7 @@ _In computer vision, document layout analysis is the process of identifying and 
 In our case, we are using the pdf document itself instead of image representation. The following categories of tools are available:
 - [__Word extractors__](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis#word-extractors)
 - [__Page segmenters__](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis#page-segmenters)
-
+- [__Other tools__](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis#other-tools)
 
 # [Word extractors](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig/Util/IWordExtractor.cs)
 Word extractors deal with the task of building words using letters in a page. 2 different methods are currently available:
@@ -177,3 +177,26 @@ var blocks = DocstrumBoundingBoxes.Instance.GetBlocks(words,
 
 ### Results
 TO DO
+
+# Other tools
+- [__Text edges__](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis#text-edges)
+- [__Whitespace coverage__](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis#whitespace-coverage)
+
+## [Text edges](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig/DocumentLayoutAnalysis/TextEdgesExtractor.cs)
+### Description
+TO DO
+### References
+TO DO
+### Result
+TO DO: image
+
+## [Whitespace coverage](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig/DocumentLayoutAnalysis/WhitespaceCoverExtractor.cs)
+### Description
+_The algorithm finds a cover of the background whitespace of a document in terms of maximal empty rectangles. It is a top-down algorithm, which means it uses a whole page as its starting point, and works in a way analogous to quicksort or Branch and Bound algorithms._ – Ø. R. Berg, 2011
+
+### References
+- Section 3.2 of [_High precision text extraction from PDF documents_](https://www.duo.uio.no/bitstream/handle/10852/8893/Berg.pdf?sequence=1) by Øyvind Raddum Berg 
+- Section 2 of [_Two geometric algorithms for layout analysis_](https://www.researchgate.net/publication/2504221_Two_Geometric_Algorithms_for_Layout_Analysis) by Thomas M. Breuel
+
+### Result
+TO DO: image
