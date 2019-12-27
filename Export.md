@@ -5,9 +5,12 @@ Text exporters deal with the task of transforming a pdf page, into a text repres
 
 # [PAGE](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig/Export/PageXmlTextExporter.cs)
 ## Description
-Use the [LayoutEvalGUI](https://www.primaresearch.org/tools/PerformanceEvaluation) software to open the exported file.
+The PAGE (Page Analysis and Ground-Truth Elements) Format is an _XML-based page image representation framework that records information on image characteristics (image borders, geometric distortions and corresponding corrections, binarisation etc.) in addition to layout structure and page content._ – [PRImA Research Lab](https://www.primaresearch.org/publications/ICPR2010_Pletschacher_PAGE)
+
+You can use PRImA Research Lab's [LayoutEvalGUI](https://www.primaresearch.org/tools/PerformanceEvaluation) software to open the exported file.
 
 ## References
+- https://www.primaresearch.org/publications/ICPR2010_Pletschacher_PAGE
 - http://www.primaresearch.org/tools
 - https://github.com/PRImA-Research-Lab/PAGE-XML
 
@@ -42,7 +45,7 @@ TO DO
 _ALTO (Analyzed Layout and Text Object) is an open XML Schema developed by the EU-funded project called METAe.
 The standard was initially developed for the description of text OCR and layout information of pages for digitized material. The goal was to describe the layout and text in a form to be able to reconstruct the original appearance based on the digitized information - similar to the approach of a lossless image saving operation._ – [Wikipedia](https://en.wikipedia.org/wiki/ALTO_(XML))
 
-Use the [LayoutEvalGUI](https://www.primaresearch.org/tools/PerformanceEvaluation) software to open the exported file.
+You can use PRImA Research Lab's [LayoutEvalGUI](https://www.primaresearch.org/tools/PerformanceEvaluation) software to open the exported file.
 
 ## References
 - https://www.loc.gov/standards/alto/
