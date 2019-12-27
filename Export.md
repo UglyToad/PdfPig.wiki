@@ -76,7 +76,7 @@ using (var document = PdfDocument.Open(@"document.pdf"))
 ```
 
 ## Results
-TO DO
+Opening the Alto xml file in should yield the same result as for the PAGE xml format.
 
 # [hOCR](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig/Export/HOcrTextExporter.cs)
 ## Description
