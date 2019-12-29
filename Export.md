@@ -38,7 +38,9 @@ using (var document = PdfDocument.Open(@"document.pdf"))
 ```
 
 ## Results
-TO DO
+Opening the exported xml file in PRImA Research Lab's [LayoutEvalGUI](https://www.primaresearch.org/tools/PerformanceEvaluation):
+
+![page xml example](https://github.com/UglyToad/PdfPig/blob/master/documentation/Document%20Layout%20Analysis/page%20xml%20example.png)
 
 # [ALTO](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig/Export/HOcrTextExporter.cs)
 ## Description
@@ -135,4 +137,6 @@ using (var document = PdfDocument.Open(@"document.pdf"))
 }
 ```
 ## Results
-TO DO
+Viewing the exported html file using [hocrjs](https://github.com/kba/hocrjs):
+
+![hocr example](https://github.com/UglyToad/PdfPig/blob/master/documentation/Document%20Layout%20Analysis/hocr%20example.png)
