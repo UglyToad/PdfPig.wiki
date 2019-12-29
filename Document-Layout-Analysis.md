@@ -118,7 +118,7 @@ var blocks = RecursiveXYCut.Instance.GetBlocks(words,
 ```
 
 ### Results
-TO DO
+![recursive xy cut example](https://github.com/UglyToad/PdfPig/blob/master/documentation/Document%20Layout%20Analysis/recursive%20xy%20cut%20example.png)
 
 ## [Docstrum for bounding boxes method](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig/DocumentLayoutAnalysis/DocstrumBoundingBoxes.cs)
 ### Description
@@ -176,7 +176,7 @@ var blocks = DocstrumBoundingBoxes.Instance.GetBlocks(words,
 ```
 
 ### Results
-TO DO
+![docstrum bounding boxes example](https://github.com/UglyToad/PdfPig/blob/master/documentation/Document%20Layout%20Analysis/docstrum%20bounding%20boxes%20example.png)
 
 # Other tools
 - [__Text edges__](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis#text-edges)
@@ -199,4 +199,4 @@ _The algorithm finds a cover of the background whitespace of a document in terms
 - Section 2 of [_Two geometric algorithms for layout analysis_](https://www.researchgate.net/publication/2504221_Two_Geometric_Algorithms_for_Layout_Analysis) by Thomas M. Breuel
 
 ### Result
-TO DO: image
+![whitespace coverage example](https://github.com/UglyToad/PdfPig/blob/master/documentation/Document%20Layout%20Analysis/whitespace%20coverage%20example.png)
