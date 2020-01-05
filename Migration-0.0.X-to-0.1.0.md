@@ -14,14 +14,14 @@ The new projects are:
 
 * UglyToad.PdfPig.Core - For types used by all projects.
 * UglyToad.PdfPig.Tokens - The core tokens used by all PostScript data (PDF, Adobe Type 1).
-* UglyToad.PdfPig.Fonts - Font formats such as TrueType, Standard14 Adobe Font Metrics (AFM), etc, which are external to the PDF specification.
+* UglyToad.PdfPig.Tokenization - The code used to read tokens from input.
+* UglyToad.PdfPig.Fonts - Font formats such as TrueType, Standard14 Adobe Font Metrics (AFM), Compact Font Format (CFF) etc, which are external to the PDF specification.
 * UglyToad.PdfPig - The main project containing all PDF specification related implementation and helper classes.
 * UglyToad.PdfPig.DocumentLayoutAnalysis - Tools built on top of the main project to provide structure/layout analysis and export support for PDF documents.
 
-
 The most important changes for consumers who will need to change imports are:
 
-* `PdfPoint`, `PdfRectangle` and `PdfLine` move from `UglyToad.PdfPig.Geometry` to `UglyToad.PdfPig.Core`.
+* `PdfPoint`, `PdfRectangle`, `PdfPath` and `PdfLine` move from `UglyToad.PdfPig.Geometry` to `UglyToad.PdfPig.Core`.
 * `PdfDocumentFormatException` moves from `UglyToad.PdfPig.Exceptions` to `UglyToad.PdfPig.Core`.
 * `UglyToad.PdfPig.Export` classes move to a new project and namespace `UglyToad.PdfPig.DocumentLayoutAnalysis.Export`.
 * `TextBlock` and `TextLine` move to `UglyToad.PdfPig.DocumentLayoutAnalysis`.
