@@ -1,5 +1,13 @@
 There have been some substantial changes between versions 0.0.1+ to 0.1.0.
 
+## Doubles ##
+
+Types exposing information on the public API such as `PdfRectangle`, `PdfPoint` and other numeric types previously using `decimal` have now changed to use `double`s. This provides performance improvements.
+
+Consumers will need to update their code to use `double`s where previously using `decimal`s.
+
+## New Projects and Namespaces ##
+
 In version 0.1.0 in order to support maintainability and code quality moving forward, code has been split out into new projects.
 
 The new projects are:
