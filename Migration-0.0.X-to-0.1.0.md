@@ -10,6 +10,8 @@ Consumers will need to update their code to use `double`s where previously using
 
 In version 0.1.0 in order to support maintainability and code quality moving forward, code has been split out into new projects.
 
+![image](https://user-images.githubusercontent.com/7862346/71782028-3e679b80-2fcd-11ea-9294-a3292141c1eb.png)
+
 The new projects are:
 
 * UglyToad.PdfPig.Core - For types used by all projects.
