@@ -230,8 +230,8 @@ using (var document = PdfDocument.Open(@"document.pdf"))
 ```
 
 #### Advanced case
-The method can be tailored by providing __maxRectangleCount__, __maxBoundQueueSize__, __whitespaceFuzziness__, __minWidth__ and __minHeight__:
-- Here, the maximum number of whitespace rectangles is set to 100 and the maximum queue size is set to 10,000.
+The method can be tailored by providing __maxRectangleCount__, __maxBoundQueueSize__, __whitespaceFuzziness__, __minWidth__ and __minHeight__ (the fuzziness is defined as the percentage by which candidate whitespace rectangles are allowed to overlap the surrounding obstacles):
+- Here, the maximum number of whitespace rectangles is set to 100 and the maximum queue size is set to 10,000:
 ```csharp
 using (var document = PdfDocument.Open(@"document.pdf"))
 {
@@ -243,6 +243,25 @@ using (var document = PdfDocument.Open(@"document.pdf"))
 												  page.GetImages(), 
 												  100,
 												  10_000);
+	}
+}
+```
+
+- Here, the maximum number of whitespace rectangles is set to 100, the maximum queue size is set to 10,000, the minimum whitespace rectangles' Width and Height is set to 0, and the fuzziness is set to 0 (instead of 0.15 by default):
+```csharp
+using (var document = PdfDocument.Open(@"document.pdf"))
+{
+	for (var i = 0; i < document.NumberOfPages; i++)
+	{
+		var page = document.GetPage(i + 1);
+
+		IReadOnlyList<PdfRectangle> whitespaces = WhitespaceCoverExtractor.GetWhitespaces(page.GetWords(),
+												page.GetImages(),
+												minWidth: 0,
+												minHeight: 0,
+												maxRectangleCount: 100,
+												whitespaceFuzziness: 0.0,
+												maxBoundQueueSize: 10_000);
 	}
 }
 ```
