@@ -185,10 +185,21 @@ var blocks = DocstrumBoundingBoxes.Instance.GetBlocks(words,
 - [__Decoration Text Block Classifier__](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis#decoration-text-block-classifier)
 
 ## [Text edges](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig.DocumentLayoutAnalysis/TextEdgesExtractor.cs)
+TO DO
+
 ### Description
 TO DO
+
 ### References
 TO DO
+
+### Usage
+#### Simple case
+TO DO
+
+#### Advanced case
+TO DO
+
 ### Result
 TO DO: image
 
@@ -200,17 +211,90 @@ _The algorithm finds a cover of the background whitespace of a document in terms
 - Section 3.2 of [_High precision text extraction from PDF documents_](https://www.duo.uio.no/bitstream/handle/10852/8893/Berg.pdf?sequence=1) by Øyvind Raddum Berg 
 - Section 2 of [_Two geometric algorithms for layout analysis_](https://www.researchgate.net/publication/2504221_Two_Geometric_Algorithms_for_Layout_Analysis) by Thomas M. Breuel
 
+### Usage
+#### Simple case
+```csharp
+using (var document = PdfDocument.Open(@"document.pdf"))
+{
+	for (var i = 0; i < document.NumberOfPages; i++)
+	{
+		var page = document.GetPage(i + 1);
+
+		// Use default parameters
+		// - maximum number of whitespace rectangles is 40 by default
+		// - no limit to queue size
+		IReadOnlyList<PdfRectangle> whitespaces = WhitespaceCoverExtractor.GetWhitespaces(page.GetWords(), 
+												  page.GetImages());
+	}
+}
+```
+
+#### Advanced case
+The method can be tailored by providing __maxRectangleCount__, __maxBoundQueueSize__, __whitespaceFuzziness__, __minWidth__ and __minHeight__:
+- Here, the maximum number of whitespace rectangles is set to 100 and the maximum queue size is set to 10,000.
+```csharp
+using (var document = PdfDocument.Open(@"document.pdf"))
+{
+	for (var i = 0; i < document.NumberOfPages; i++)
+	{
+		var page = document.GetPage(i + 1);
+
+		IReadOnlyList<PdfRectangle> whitespaces = WhitespaceCoverExtractor.GetWhitespaces(page.GetWords(),
+												  page.GetImages(), 
+												  100,
+												  10_000);
+	}
+}
+```
+
 ### Result
 ![whitespace coverage example](https://github.com/UglyToad/PdfPig/blob/master/documentation/Document%20Layout%20Analysis/whitespace%20coverage%20example.png)
 
 ## [Decoration Text Block Classifier](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig.DocumentLayoutAnalysis/DecorationTextBlockClassifier.cs)
-TO DO
+The algorithm returns text blocks that are  classified as decoration blocks. From the paper in reference: _Many digital documents have archival information such as author names, publication titles, page numbers, and release dates printed repeatedly at the border of each page. Most prominently this content is placed inside headers or footers, but sometimes also at the left or right edge of the page. We refer to text blocks containing this type of information as decoration blocks._ – S. Klampfl, M. Granitzer, K. Jack, R. Kern
+
+The document should contain more than 2 pages to work.
 
 ### References
 - [_Unsupervised document structure analysis of digital scientific articles_](http://www.know-center.tugraz.at/download_extern/papers/ijdl-2013.pdf) by S. Klampfl, M. Granitzer, K. Jack, R. Kern.
 
-### References
-TO DO
+### Usage
+#### Simple case
+```csharp
+using (var document = PdfDocument.Open(@"document.pdf"))
+{
+	var docDecorations = DecorationTextBlockClassifier.Get(document.GetPages().ToList(),
+						DefaultWordExtractor.Instance,
+						DocstrumBoundingBoxes.Instance);
+
+	for (int i = 0; i < document.NumberOfPages; i++)
+	{
+		IReadOnlyList<TextBlock> decorations = docDecorations[i];
+		// Do something
+	}
+}
+```
+
+#### Advanced case
+If you want to use a different library to compute the minimum edit distance, used in the algorithm to compare strings, you can do as follow (using the [Fastenshtein](https://github.com/DanHarltey/Fastenshtein) library):
+```csharp
+using Fastenshtein;
+
+using (var document = PdfDocument.Open(@"document.pdf"))
+{
+	var docDecorations = DecorationTextBlockClassifier.Get(document.GetPages().ToList(),
+						DefaultWordExtractor.Instance,
+						DocstrumBoundingBoxes.Instance,
+						(string s1, string s2) => Levenshtein.Distance(s1, s2) / (double)Math.Max(s1.Length, s2.Length));
+	// The minimum edit distance should be normalised
+
+	for (int i = 0; i < document.NumberOfPages; i++)
+	{
+		IReadOnlyList<TextBlock> decorations = docDecorations[i];
+		// Do something
+	}
+}
+```
 
 ### Result
 TO DO
