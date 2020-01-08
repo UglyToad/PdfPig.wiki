@@ -4,7 +4,7 @@ In our case, we are using the pdf document itself instead of image representatio
 - [__Word extractors__](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis#word-extractors)
 - [__Page segmenters__](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis#page-segmenters)
 - [__Other layout tools__](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis#other-layout-tools)
-- [__Export__]() – Tools to export the result of document layout analysis
+- [__Export__](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis#export) – Tools to export the result of document layout analysis
 
 # Word extractors
 Word extractors deal with the task of building words using letters in a page. 2 different methods are currently available:
