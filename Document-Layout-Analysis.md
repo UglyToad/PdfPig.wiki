@@ -182,6 +182,7 @@ var blocks = DocstrumBoundingBoxes.Instance.GetBlocks(words,
 # Other layout tools
 - [__Text edges__](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis#text-edges)
 - [__Whitespace coverage__](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis#whitespace-coverage)
+- [__Decoration Text Block Classifier__]()
 
 ## [Text edges](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig/DocumentLayoutAnalysis/TextEdgesExtractor.cs)
 ### Description
@@ -201,6 +202,18 @@ _The algorithm finds a cover of the background whitespace of a document in terms
 
 ### Result
 ![whitespace coverage example](https://github.com/UglyToad/PdfPig/blob/master/documentation/Document%20Layout%20Analysis/whitespace%20coverage%20example.png)
+
+## [Decoration Text Block Classifier](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig.DocumentLayoutAnalysis/DecorationTextBlockClassifier.cs)
+TO DO
+
+### References
+- [_Unsupervised document structure analysis of digital scientific articles_](http://www.know-center.tugraz.at/download_extern/papers/ijdl-2013.pdf) by S. Klampfl, M. Granitzer, K. Jack, R. Kern.
+
+### References
+TO DO
+
+### Result
+TO DO
 
 # Export
 Exporters deal with the task of transforming a pdf page into a text representation, while keeping as much information about the layout as possible. 3 different formats are currently available:
