@@ -222,6 +222,7 @@ using (var document = PdfDocument.Open(@"document.pdf"))
 
 		// Use default parameters
 		// - maximum number of whitespace rectangles is 40 by default
+		// - whitespace fuzziness is 0.15
 		// - no limit to queue size
 		IReadOnlyList<PdfRectangle> whitespaces = WhitespaceCoverExtractor.GetWhitespaces(page.GetWords(), 
 												  page.GetImages());
