@@ -182,7 +182,7 @@ var blocks = DocstrumBoundingBoxes.Instance.GetBlocks(words,
 # Other layout tools
 - [__Text edges__](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis#text-edges)
 - [__Whitespace coverage__](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis#whitespace-coverage)
-- [__Decoration Text Block Classifier__]()
+- [__Decoration Text Block Classifier__](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis#decoration-text-block-classifier)
 
 ## [Text edges](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig/DocumentLayoutAnalysis/TextEdgesExtractor.cs)
 ### Description
