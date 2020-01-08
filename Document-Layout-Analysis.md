@@ -14,7 +14,7 @@ Word extractors deal with the task of building words using letters in a page. 2 
 ## [Default method](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig/Util/DefaultWordExtractor.cs)
 TO DO
 
-## [Nearest Neighbour method](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig/DocumentLayoutAnalysis/NearestNeighbourWordExtractor%20.cs)
+## [Nearest Neighbour method](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig.DocumentLayoutAnalysis/NearestNeighbourWordExtractor.cs)
 
 ### Description
 TO DO
@@ -46,7 +46,7 @@ Page segmenters deal with the task of finding block of text in a page. 3 differe
 - [__Recursive XY Cut__](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis#recursive-xy-cut-method) – a top-down method
 - [__Docstrum for bounding boxes__](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis#docstrum-for-bounding-boxes-method) – a bottom-up method
 
-## [Default method](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig/DocumentLayoutAnalysis/DefaultPageSegmenter.cs)
+## [Default method](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig.DocumentLayoutAnalysis/DefaultPageSegmenter.cs)
 ### Description
 This method returns one single block, containing all words in the page.
 
@@ -55,7 +55,7 @@ This method returns one single block, containing all words in the page.
 var blocks = DefaultPageSegmenter.Instance.GetBlocks(words);
 ```
 
-## [Recursive XY Cut method](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig/DocumentLayoutAnalysis/RecursiveXYCut.cs)
+## [Recursive XY Cut method](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig.DocumentLayoutAnalysis/RecursiveXYCut.cs)
 ### Description
 _The recursive X-Y cut is a top-down page segmentation technique that decomposes a document image recursively into a set of rectangular blocks._ – Wikipedia
 
@@ -121,7 +121,7 @@ var blocks = RecursiveXYCut.Instance.GetBlocks(words,
 ### Results
 ![recursive xy cut example](https://github.com/UglyToad/PdfPig/blob/master/documentation/Document%20Layout%20Analysis/recursive%20xy%20cut%20example.png)
 
-## [Docstrum for bounding boxes method](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig/DocumentLayoutAnalysis/DocstrumBoundingBoxes.cs)
+## [Docstrum for bounding boxes method](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig.DocumentLayoutAnalysis/DocstrumBoundingBoxes.cs)
 ### Description
 Paraphrasing the abstract of the original paper, _the document spectrum (or docstrum) is a method for structural page layout analysis based on bottom-up, nearest-neighbour clustering of page components. The method yields an accurate within-line, and between-line spacings and locates text lines and text blocks._
 
@@ -184,7 +184,7 @@ var blocks = DocstrumBoundingBoxes.Instance.GetBlocks(words,
 - [__Whitespace coverage__](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis#whitespace-coverage)
 - [__Decoration Text Block Classifier__](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis#decoration-text-block-classifier)
 
-## [Text edges](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig/DocumentLayoutAnalysis/TextEdgesExtractor.cs)
+## [Text edges](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig.DocumentLayoutAnalysis/TextEdgesExtractor.cs)
 ### Description
 TO DO
 ### References
@@ -192,7 +192,7 @@ TO DO
 ### Result
 TO DO: image
 
-## [Whitespace coverage](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig/DocumentLayoutAnalysis/WhitespaceCoverExtractor.cs)
+## [Whitespace coverage](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig.DocumentLayoutAnalysis/WhitespaceCoverExtractor.cs)
 ### Description
 _The algorithm finds a cover of the background whitespace of a document in terms of maximal empty rectangles. It is a top-down algorithm, which means it uses a whole page as its starting point, and works in a way analogous to quicksort or Branch and Bound algorithms._ – Ø. R. Berg, 2011
 
@@ -221,7 +221,7 @@ Exporters deal with the task of transforming a pdf page into a text representati
 - [__ALTO__](https://github.com/UglyToad/PdfPig/wiki/Export#alto) (xml format)
 - [__hOcr__](https://github.com/UglyToad/PdfPig/wiki/Export#hocr) (html format)
 
-## [PAGE](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig/Export/PageXmlTextExporter.cs)
+## [PAGE](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig.DocumentLayoutAnalysis/Export/PageXmlTextExporter.cs)
 ### Description
 The PAGE (Page Analysis and Ground-Truth Elements) Format is an _XML-based page image representation framework that records information on image characteristics (image borders, geometric distortions and corresponding corrections, binarisation etc.) in addition to layout structure and page content._ – [PRImA Research Lab](https://www.primaresearch.org/publications/ICPR2010_Pletschacher_PAGE)
 
@@ -260,7 +260,7 @@ Opening the exported xml file in PRImA Research Lab's [LayoutEvalGUI](https://ww
 
 ![page xml example](https://github.com/UglyToad/PdfPig/blob/master/documentation/Document%20Layout%20Analysis/page%20xml%20example.png)
 
-## [ALTO](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig/Export/HOcrTextExporter.cs)
+## [ALTO](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig.DocumentLayoutAnalysis/Export/AltoXmlTextExporter.cs)
 ### Description
 _ALTO (Analyzed Layout and Text Object) is an open XML Schema developed by the EU-funded project called METAe.
 The standard was initially developed for the description of text OCR and layout information of pages for digitized material. The goal was to describe the layout and text in a form to be able to reconstruct the original appearance based on the digitized information - similar to the approach of a lossless image saving operation._ – [Wikipedia](https://en.wikipedia.org/wiki/ALTO_(XML))
@@ -298,7 +298,7 @@ using (var document = PdfDocument.Open(@"document.pdf"))
 ### Results
 Opening the Alto xml file in should yield the same result as for the [PAGE xml](https://github.com/UglyToad/PdfPig/wiki/Export#results) format.
 
-## [hOCR](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig/Export/HOcrTextExporter.cs)
+## [hOCR](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig.DocumentLayoutAnalysis/Export/HOcrTextExporter.cs)
 ### Description
 _hOCR is an open standard of data representation for formatted text obtained from optical character recognition (OCR). The definition encodes text, style, layout information, recognition confidence metrics and other information using Extensible Markup Language (XML) in the form of Hypertext Markup Language (HTML) or XHTML._ – [Wikipedia](https://en.wikipedia.org/wiki/HOCR)
 
