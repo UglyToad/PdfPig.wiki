@@ -224,8 +224,8 @@ using (var document = PdfDocument.Open(@"document.pdf"))
 		// - maximum number of whitespace rectangles is 40 by default
 		// - whitespace fuzziness is 0.15
 		// - no limit to queue size
-		IReadOnlyList<PdfRectangle> whitespaces = WhitespaceCoverExtractor.GetWhitespaces(page.GetWords(), 
-												  page.GetImages());
+		var whitespaces = WhitespaceCoverExtractor.GetWhitespaces(page.GetWords(),
+									  page.GetImages());
 	}
 }
 ```
@@ -240,10 +240,10 @@ using (var document = PdfDocument.Open(@"document.pdf"))
 	{
 		var page = document.GetPage(i + 1);
 
-		IReadOnlyList<PdfRectangle> whitespaces = WhitespaceCoverExtractor.GetWhitespaces(page.GetWords(),
-												  page.GetImages(), 
-												  100,
-												  10_000);
+		var whitespaces = WhitespaceCoverExtractor.GetWhitespaces(page.GetWords(),
+									  page.GetImages(), 
+									  100,
+									  10_000);
 	}
 }
 ```
@@ -256,13 +256,13 @@ using (var document = PdfDocument.Open(@"document.pdf"))
 	{
 		var page = document.GetPage(i + 1);
 
-		IReadOnlyList<PdfRectangle> whitespaces = WhitespaceCoverExtractor.GetWhitespaces(page.GetWords(),
-												page.GetImages(),
-												minWidth: 0,
-												minHeight: 0,
-												maxRectangleCount: 100,
-												whitespaceFuzziness: 0.0,
-												maxBoundQueueSize: 10_000);
+		var whitespaces = WhitespaceCoverExtractor.GetWhitespaces(page.GetWords(),
+									  page.GetImages(),
+									  minWidth: 0,
+									  minHeight: 0,
+									  maxRectangleCount: 100,
+									  whitespaceFuzziness: 0.0,
+									  maxBoundQueueSize: 10_000);
 	}
 }
 ```
