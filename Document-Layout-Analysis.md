@@ -309,6 +309,9 @@ using (var document = PdfDocument.Open(@"document.pdf"))
 Viewing the exported xml file in PRImA Research Lab's LayoutEvalGUI:
 ![reading order example](https://github.com/UglyToad/PdfPig/blob/master/documentation/Document%20Layout%20Analysis/reading%20order%20example.png)
 
+__NB__: In this example, the decoration blocks (header and page number) are not ordered correctly. The pdf was generated using Word and it seems that the rendering order is not respected for decoration blocks.
+See the [Decoration Text Block Classifier](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis#decoration-text-block-classifier) to know how to detect these blocks.
+
 # Other layout tools
 - [__Text edges__](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis#text-edges)
 - [__Whitespace coverage__](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis#whitespace-coverage)
