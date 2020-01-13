@@ -447,7 +447,7 @@ The PAGE (Page Analysis and Ground-Truth Elements) Format is an _XML-based page 
 
 You can use PRImA Research Lab's [LayoutEvalGUI](https://www.primaresearch.org/tools/PerformanceEvaluation) software to open the exported file.
 
-__The PAGE xml exporter is the only exporter supporting reading order (as of Jan. 2020).__ See [here](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis/#result-2) for an example.
+- __The PAGE xml exporter is the only exporter supporting reading order (as of Jan. 2020).__ See [here](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis/#result-2) for an example.
 
 ### References
 - https://www.primaresearch.org/publications/ICPR2010_Pletschacher_PAGE
