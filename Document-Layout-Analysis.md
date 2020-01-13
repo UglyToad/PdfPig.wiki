@@ -3,6 +3,7 @@ _In computer vision, document layout analysis is the process of identifying and 
 In our case, we are using the pdf document itself instead of image representation. The following categories of tools are available:
 - [__Word extractors__](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis#word-extractors)
 - [__Page segmenters__](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis#page-segmenters)
+- [__Reading order detectors__]()
 - [__Other layout tools__](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis#other-layout-tools)
 - [__Export__](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis#export) – Tools to export the result of document layout analysis
 
@@ -178,6 +179,121 @@ var blocks = DocstrumBoundingBoxes.Instance.GetBlocks(words,
 
 ### Results
 ![docstrum bounding boxes example](https://github.com/UglyToad/PdfPig/blob/master/documentation/Document%20Layout%20Analysis/docstrum%20bounding%20boxes%20example.png)
+
+# Reading order detectors
+- [__Default Reading Order Detector__]()
+- [__Rendering Reading Order Detector__]()
+- [__Unsupervised Reading Order Detector__]()
+
+## [Default Reading Order Detector]()
+TO DO
+
+### Description
+TO DO
+
+### References
+TO DO
+
+### Usage
+#### Simple case
+```csharp
+using (var document = PdfDocument.Open(@"document.pdf"))
+{
+	for (var i = 0; i < document.NumberOfPages; i++)
+	{
+		var page = document.GetPage(i + 1);
+
+		var words = page.GetWords(NearestNeighbourWordExtractor.Instance);
+		var blocks = DocstrumBoundingBoxes.Instance.GetBlocks(words);
+		var orderedBlocks = DefaultReadingOrderDetector.Instance.Get(blocks);
+
+		foreach (var block in orderedBlocks)
+		{
+			// Do something
+		}
+	}
+}
+```
+
+#### Advanced case
+TO DO
+
+### Result
+TO DO: image
+
+## [Rendering Reading Order Detector]()
+TO DO
+
+### Description
+TO DO
+
+### References
+TO DO
+
+### Usage
+#### Simple case
+```csharp
+using (var document = PdfDocument.Open(@"document.pdf"))
+{
+	for (var i = 0; i < document.NumberOfPages; i++)
+	{
+		var page = document.GetPage(i + 1);
+
+		var words = page.GetWords(NearestNeighbourWordExtractor.Instance);
+		var blocks = DocstrumBoundingBoxes.Instance.GetBlocks(words);
+		var orderedBlocks = RenderingReadingOrderDetector.Instance.Get(blocks);
+
+		foreach (var block in orderedBlocks)
+		{
+			// Do something
+		}
+	}
+}
+```
+
+#### Advanced case
+TO DO
+
+### Result
+TO DO: image
+
+## [Unsupervised Reading Order Detector]()
+TO DO
+
+### Description
+TO DO
+
+### References
+- Section 5.1 of [_Unsupervised document structure analysis of digital scientific articles_](http://www.know-center.tugraz.at/download_extern/papers/ijdl-2013.pdf) by S. Klampfl, M. Granitzer, K. Jack, R. Kern
+- [_Document Understanding for a Broad Class of Documents_](http://www.cs.rug.nl/~aiellom/publications/ijdar.pdf) by L. Todoran, M. Worring, M. Aiello and C. Monz.
+
+### Usage
+#### Simple case
+```csharp
+using (var document = PdfDocument.Open(@"document.pdf"))
+{
+	for (var i = 0; i < document.NumberOfPages; i++)
+	{
+		var page = document.GetPage(i + 1);
+
+		var words = page.GetWords(NearestNeighbourWordExtractor.Instance);
+		var blocks = DocstrumBoundingBoxes.Instance.GetBlocks(words);
+		var orderedBlocks = UnsupervisedReadingOrderDetector.Instance.Get(blocks);
+
+		foreach (var block in orderedBlocks)
+		{
+			// Do something
+		}
+	}
+}
+```
+
+#### Advanced case
+TO DO
+
+### Result
+Viewing the exported xml file in PRImA Research Lab's LayoutEvalGUI:
+![reading order example](https://github.com/UglyToad/PdfPig/blob/master/documentation/Document%20Layout%20Analysis/reading%20order%20example.png)
 
 # Other layout tools
 - [__Text edges__](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis#text-edges)
