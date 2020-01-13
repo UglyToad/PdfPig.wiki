@@ -28,5 +28,5 @@ The most important changes for consumers who will need to change imports are:
 * `UglyToad.PdfPig.Export` classes move to a new project and namespace `UglyToad.PdfPig.DocumentLayoutAnalysis.Export`.
 * `TextBlock` and `TextLine` move to `UglyToad.PdfPig.DocumentLayoutAnalysis`.
 * `IndirectReference` moves to `UglyToad.PdfPig.Core`.
-* `DocstrumBoundingBoxes`, `IPageSegmenter` and `RecursiveXYCut` move to `UglyToad.PdfPig.DocumentLayoutAnalysis.PageSegmenter`.
+* `DocstrumBoundingBoxes`, `IPageSegmenter`, `RecursiveXYCut` and `DefaultPageSegmenter` move to `UglyToad.PdfPig.DocumentLayoutAnalysis.PageSegmenter`.
 * `NearestNeighbourWordExtractor` moves to `UglyToad.PdfPig.DocumentLayoutAnalysis.WordExtractor`.
