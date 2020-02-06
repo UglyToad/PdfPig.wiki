@@ -125,7 +125,7 @@ var blocks = RecursiveXYCut.Instance.GetBlocks(words,
                     page.Letters.Average(l => l.GlyphRectangle.Height));
 ```
 
-- A function that will be applied to each block letters’ height and width can also be provided. Here we use the average and minimum block width is set to 1/3 of page width:
+- A function that will be applied to each block letters’ height and width can also be provided. Here we use the average and minimum block width is set to 1/3 of page width (useful to handle isolated bullet points):
 
 ```csharp
 var blocks = RecursiveXYCut.Instance.GetBlocks(words,
