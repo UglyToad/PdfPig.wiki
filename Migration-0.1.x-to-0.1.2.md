@@ -1,0 +1,1 @@
+* `TextDirection` has been renamed to `TextOrientation` and the property name has been updated to match.
