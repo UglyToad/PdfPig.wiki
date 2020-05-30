@@ -54,7 +54,7 @@ The algorithm was used on this [map](https://upload.wikimedia.org/wikipedia/comm
 
 Words are indicated by red rectangles:
 
-![nearest neighbour word example](https://github.com/UglyToad/PdfPig/blob/master/documentation/Document%20Layout%20Analysis/nearest%20neighbour%20word%20example.PNG)
+![nearest neighbour word example](https://github.com/UglyToad/PdfPig/blob/master/documentation/Document%20Layout%20Analysis/nearest%20neighbour%20word%20example%20v2.png)
 
 # Page segmenters
 Page segmenters deal with the task of finding block of text in a page. 3 different methods are currently available:
@@ -135,7 +135,7 @@ var blocks = RecursiveXYCut.Instance.GetBlocks(words,
 ```
 
 ### Results
-![recursive xy cut example](https://github.com/UglyToad/PdfPig/blob/master/documentation/Document%20Layout%20Analysis/recursive%20xy%20cut%20example.png)
+![recursive xy cut example](https://github.com/UglyToad/PdfPig/blob/master/documentation/Document%20Layout%20Analysis/rxyc%20example.png)
 
 __NB__: Isolated bullet points can be handled by setting a minimum block width, e.g. `RecursiveXYCut.Instance.GetBlocks(words, page.Width / 3.0)`
 
@@ -195,7 +195,9 @@ var blocks = DocstrumBoundingBoxes.Instance.GetBlocks(words,
 ```
 
 ### Results
-![docstrum bounding boxes example](https://github.com/UglyToad/PdfPig/blob/master/documentation/Document%20Layout%20Analysis/docstrum%20bounding%20boxes%20example.png)
+![docstrum bounding boxes example](https://github.com/UglyToad/PdfPig/blob/master/documentation/Document%20Layout%20Analysis/docstrum%20example%201.png)
+
+![docstrum bounding boxes example rotated](https://github.com/UglyToad/PdfPig/blob/master/documentation/Document%20Layout%20Analysis/docstrum%20example%202.png)
 
 # Reading order detectors
 Reading order detectors deal with the task of finding the blocks' reading order in a page. Only `TextBlock` are ordered at the moment. 3 different methods are currently available:
