@@ -33,7 +33,7 @@ The nearest neighbour word extractor is useful to extract words from pdf documen
 It will seek to connect each glyph bound box's `EndBaseLine` point with the closest glyph bound box `StartBaseLine` point.
 I order to decide wether two glyphs are _close enough_ from each other, the algorithm uses the maximum of both candidates Width as a reference distance.
 - For glyphs with known text direction, the [Manhattan distance](https://en.wikipedia.org/wiki/Taxicab_geometry) is used and the threshold is set to 20% of the width .
-- For glyphs with unknown text direction, the [Euclidean distance](https://en.wikipedia.org/wiki/Euclidean_distance) is used and the threshold is set to 50% of the width.
+- For glyphs with unknown text direction, the [Euclidean distance](https://en.wikipedia.org/wiki/Euclidean_distance) is used and the threshold is set to 40% of the width.
 
 If the measured distance between the two glyphs is below this threshold, they are deemed to be connected.
 
