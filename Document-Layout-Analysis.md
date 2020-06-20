@@ -168,7 +168,7 @@ var blocks = RecursiveXYCut.Instance.GetBlocks(words,
 ### Results
 ![recursive xy cut example](https://github.com/UglyToad/PdfPig/blob/master/documentation/Document%20Layout%20Analysis/rxyc%20example.png)
 
-__NB__: Isolated bullet points can be handled by setting a minimum block width, e.g. `RecursiveXYCut.Instance.GetBlocks(words, page.Width / 3.0)`
+__NB__: Isolated bullet points can be handled by setting a minimum block width, e.g. `RecursiveXYCut.Instance.GetBlocks(words, new RecursiveXYCut.RecursiveXYCutOptions() { MinimumWidth = page.Width / 3.0 })`
 
 ## [Docstrum for bounding boxes method](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig.DocumentLayoutAnalysis/DocstrumBoundingBoxes.cs)
 ### Description
@@ -180,9 +180,8 @@ This implementation loosely follows these steps, using only a subset them, as we
 1. Estimate in line and between line spacing
    - Within-line distance
    - Between-line distance
-2. Find lines of text
-3. Find blocks of text
-4. Merge overlapping blocks - might happen in certain conditions, e.g. justified text.
+2. Build lines of text (from words)
+3. Build blocks of text (from text lines)
 
 ### References
 - https://en.wikipedia.org/wiki/Document_layout_analysis#Example_of_a_bottom_up_approach
@@ -202,7 +201,7 @@ using (var document = PdfDocument.Open(@"document.pdf"))
 
 		// Use default parameters
 		// - within line angle is set to [-30, +30] degree (horizontal angle)
-		// - between lines angle is set to [-135, -45] degree (vertcal angle)
+		// - between lines angle is set to [45, 135] degree (vertical angle)
 		// - between line multiplier is 1.3
 		var blocks = DocstrumBoundingBoxes.Instance.GetBlocks(words);
 
@@ -216,13 +215,16 @@ using (var document = PdfDocument.Open(@"document.pdf"))
 ```
 #### Advanced case
 The method can be tailored by providing a __within line angle__, a __between lines angle__ and a __between line multiplier__:
-- Here, the within line angle is set to [-45, +45] degree (horizontal angle), the between lines angle is set to [-170, -35] degree (vertcal angle) and the between line multiplier is 1.5:
+- Here, the within line angle is set to [-45, +45] degree (horizontal angle), the between lines angle is set to [35, 170] degree (vertical angle) and the between line multiplier is 1.5:
 
 ```csharp
 var blocks = DocstrumBoundingBoxes.Instance.GetBlocks(words,
-                    new DocstrumBoundingBoxes.AngleBounds(-45, 45),
-		    new DocstrumBoundingBoxes.AngleBounds(-170, -35),
-		    1.5);
+				new DocstrumBoundingBoxes.DocstrumBoundingBoxesOptions()
+				{
+					WithinLineBounds = new DocstrumBoundingBoxes.AngleBounds(-45, 45),
+					BetweenLineBounds = new DocstrumBoundingBoxes.AngleBounds(35, 170),
+					BetweenLineMultiplier = 1.5
+				});
 ```
 
 ### Results
