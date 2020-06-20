@@ -1,1 +1,2 @@
 * `TextDirection` has been renamed to `TextOrientation` and the property name has been updated to match.
+* `PageSegmenter` and `WordExtractor` now use `DlaOptions` extended class to pass parameters. See the [wiki](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis) for more information on usage.
