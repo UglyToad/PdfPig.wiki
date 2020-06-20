@@ -64,6 +64,10 @@ using (var document = PdfDocument.Open(@"document.pdf"))
 ```csharp
 using (var document = PdfDocument.Open(@"document.pdf"))
 {
+	string[] punctuation = new[] { ".", "," };
+	string[] cannotStartWord = new[] { ")", "]", "!", "?", ";", ":" };
+	string[] cannotEndWord = new[] { "(", "[" };
+
 	for (var i = 0; i < document.NumberOfPages; i++)
 	{
 		var page = document.GetPage(i + 1);
