@@ -64,6 +64,7 @@ using (var document = PdfDocument.Open(@"document.pdf"))
 ```csharp
 using (var document = PdfDocument.Open(@"document.pdf"))
 {
+
 	string[] punctuation = new[] { ".", "," };
 	string[] cannotStartWord = new[] { ")", "]", "!", "?", ";", ":" };
 	string[] cannotEndWord = new[] { "(", "[" };
