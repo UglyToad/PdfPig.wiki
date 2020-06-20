@@ -43,6 +43,7 @@ So for right-to-left script, the word's glyph ordering should be in reverse oder
 
 
 ### Usage
+#### Simple case
 ```csharp
 using (var document = PdfDocument.Open(@"document.pdf"))
 {
@@ -51,6 +52,43 @@ using (var document = PdfDocument.Open(@"document.pdf"))
 		var page = document.GetPage(i + 1);
 
 		var words = page.GetWords(NearestNeighbourWordExtractor.Instance);
+
+		foreach (var word in words)
+		{
+			// Do something
+		}
+	}
+}
+```
+#### Advanced case
+```csharp
+using (var document = PdfDocument.Open(@"document.pdf"))
+{
+	for (var i = 0; i < document.NumberOfPages; i++)
+	{
+		var page = document.GetPage(i + 1);
+		var words = NearestNeighbourWordExtractor.Instance.GetWords(page.Letters,
+				new NearestNeighbourWordExtractor.NearestNeighbourWordExtractorOptions()
+				{
+					// Ignore the letters that are space or belong to 'punctuation' array
+					// These letters will be put in a word
+					FilterPivot = letter => !string.IsNullOrWhiteSpace(letter.Value) && !punctuation.Contains(letter.Value),
+
+					Filter = (pivot, candidate) =>
+					{
+						if (string.IsNullOrWhiteSpace(candidate.Value) || cannotEndWord.Contains(candidate.Value))
+                                		{
+							// start new word if the candidate neighbour is a space or belongs to 'cannotEndWord' array
+							return false;
+                                		}
+                                		else if (cannotStartWord.Contains(pivot.Value))
+                                		{
+							// end word if pivot belongs to 'cannotStartWord' array
+							return false;
+                                		}
+                                		return true;
+					}
+				});
 
 		foreach (var word in words)
 		{
