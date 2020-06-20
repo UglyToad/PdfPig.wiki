@@ -12,6 +12,17 @@ Word extractors deal with the task of building words using letters in a page. 2 
 - [__Default method__](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis#default-method)
 - [__Nearest Neighbour__](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis#nearest-neighbour-method)
 
+## Use cases
+|Words                |  Default method  |  Nearest Neighbour  |
+|---------------------|:----------------:|:-------------------:|
+|Horizontal           |        ✔️        |         ✔️         |
+|Axis aligned rotated |        ✖️        |         ✔️         |
+|Rotated              |        ❌        |         ✔️         |
+|Curved               |        ❌        |         ✔️         |
+
+Legend: ✔️: supported, ✖️: partial support, ❌: not supported
+
+
 ## [Default method](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig/Util/DefaultWordExtractor.cs)
 TO DO
 
