@@ -38,8 +38,7 @@ In order to decide wether two glyphs are _close enough_ from each other, the alg
 If the measured distance between the two glyphs is below this threshold, they are deemed to be connected.
 
 Once glyphs are connected, they are then grouped to form words via a [depth first search algorithm](https://en.wikipedia.org/wiki/Depth-first_search).
-It seems that both [left-to-right and right-to-left](https://en.wikipedia.org/wiki/Right-to-left) scripts have there glyph `StartBaseLine` on the left and `EndBaseLine` on the right. For right-to-left script, the word's glyph ordering should be in reverse oder.
-
+It seems that both [left-to-right and right-to-left](https://en.wikipedia.org/wiki/Right-to-left) scripts have there glyph `StartBaseLine` on the left and `EndBaseLine` on the right.
 
 ### Usage
 #### Simple case
