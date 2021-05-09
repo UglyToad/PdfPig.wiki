@@ -55,6 +55,7 @@ More details on the API can be found here.
 
 * [PdfDocument](https://github.com/UglyToad/PdfPig/wiki/PdfDocument)
 * [Letters](https://github.com/UglyToad/PdfPig/wiki/Letters)
+* [Images](https://github.com/UglyToad/PdfPig/wiki/Images)
 * [Document Creation](https://github.com/UglyToad/PdfPig/wiki/Document-Creation)
 * [Document Layout Analysis](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis)
 
