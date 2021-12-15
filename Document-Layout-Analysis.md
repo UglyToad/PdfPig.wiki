@@ -596,6 +596,46 @@ Opening the exported xml file in PRImA Research Lab's [LayoutEvalGUI](https://ww
 
 ![page xml example](https://github.com/UglyToad/PdfPig/blob/master/documentation/Document%20Layout%20Analysis/page%20xml%20example.png)
 
+### Using LayoutEvalGUI
+1. Download from [LayoutEvalGUI](https://www.primaresearch.org/tools/PerformanceEvaluation)
+2. Execute above code to generate xml
+3. Inspect xml to work out width and length of the page image:
+```xml
+...
+</Metadata>
+<Page imageFilename="unknown" imageWidth="595" imageHeight="841">
+...
+```
+4. Create a black and white .tif file with those dimensions (to be used in the layout tool).  
+You can either create a black and white image of the pdf page or (easier) create a blank image and rely on the colour image (see step 5).  
+To create a blank image: On windows paint can be to create a new image. Set the canvas size and save as .tif file. Or below c# code will do the same job:
+```csharp
+int width = 595;
+int height = 841;
+var bitmap = new Bitmap(width, height);
+using (Graphics graph = Graphics.FromImage(bitmap))
+{
+    var imageSize = new Rectangle(0, 0, width, height);
+    graph.FillRectangle(Brushes.White, imageSize);
+}
+bitmap.Save(path + ".tif", ImageFormat.Tiff);
+```
+5. Create a png of the pdf page with the same size.  
+On windows you can use the snip it tool to create an image of the pdf page; and paint 3d (or your favourite drawing tool) to resize the canvas to the measurements from step 3, maintaining the aspect ratio.
+6. You are now ready to pop it all into the layout tool:  
+a. Open the layout tool.  
+b. On the menubar click new.  
+c. On the "Evaluation files" popup: Then click "OK" and you are good to evaluate!
+```
+- Ground truth: The xml you generated  
+- Segmentation Result: The xml you generated
+- Black and white image: The blank tiff you create/genearated
+- Colour image: The png image you generate.
+```
+
+
+
+
 ## [ALTO](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig.DocumentLayoutAnalysis/Export/AltoXmlTextExporter.cs)
 ### Description
 _ALTO (Analyzed Layout and Text Object) is an open XML Schema developed by the EU-funded project called METAe.
@@ -633,6 +673,8 @@ using (var document = PdfDocument.Open(@"document.pdf"))
 
 ### Results
 Opening the Alto xml file in should yield the same result as for the [PAGE xml](https://github.com/UglyToad/PdfPig/wiki/Export#results) format.
+
+
 
 ## [hOCR](https://github.com/UglyToad/PdfPig/blob/master/src/UglyToad.PdfPig.DocumentLayoutAnalysis/Export/HOcrTextExporter.cs)
 ### Description
