@@ -562,7 +562,7 @@ You can use one of the following tools from PRImA Research Lab's to open the exp
 - [LayoutEvalGUI](https://www.primaresearch.org/tools/PerformanceEvaluation)
 - [PAGEViewer](https://www.primaresearch.org/tools/PAGEViewer) (This might be easier for beginners)
 
-- __The PAGE xml exporter is the only exporter supporting reading order (as of Jan. 2020).__ See [here](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis/#result-2) for an example.
+__The PAGE xml exporter is the only exporter supporting reading order (as of Jan. 2020).__ See [here](https://github.com/UglyToad/PdfPig/wiki/Document-Layout-Analysis/#result-2) for an example.
 
 ### References
 - https://www.primaresearch.org/publications/ICPR2010_Pletschacher_PAGE
