@@ -187,33 +187,36 @@ The method can be tailored by providing a __minimum block width__, and __horizon
 
 - Minimum block width is set to 1/3 of page width:
 ```csharp
-var blocks = RecursiveXYCut.Instance.GetBlocks(words,
-				new RecursiveXYCut.RecursiveXYCutOptions()
-				{
-					MinimumWidth = page.Width / 3.0
-				});
+var recursiveXYCut = new RecursiveXYCut(new RecursiveXYCut.RecursiveXYCutOptions()
+{
+    MinimumWidth = page.Width / 3.0
+});
+
+var blocks = recursiveXYCut.GetBlocks(words);
 ```
 - Average of the page letters' height and width is used as gap size (the values won’t change), and minimum block width is set to 1/3 of page width:
 ```csharp
-var blocks = RecursiveXYCut.Instance.GetBlocks(words,
-				new RecursiveXYCut.RecursiveXYCutOptions()
-				{
-					MinimumWidth = page.Width / 3.0,
-					DominantFontWidthFunc = _ => page.Letters.Average(l => l.GlyphRectangle.Width),
-					DominantFontHeightFunc = _ => page.Letters.Average(l => l.GlyphRectangle.Height)
-				});
+var recursiveXYCut = new RecursiveXYCut(new RecursiveXYCut.RecursiveXYCutOptions()
+{
+    MinimumWidth = page.Width / 3.0,
+    DominantFontWidthFunc = _ => page.Letters.Average(l => l.GlyphRectangle.Width),
+    DominantFontHeightFunc = _ => page.Letters.Average(l => l.GlyphRectangle.Height)
+});
+
+var blocks = recursiveXYCut.GetBlocks(words);
 ```
 
 - A function that will be applied to each block letters’ height and width can also be provided. Here we use the average and minimum block width is set to 1/3 of page width:
 
 ```csharp
-var blocks = RecursiveXYCut.Instance.GetBlocks(words,
-				new RecursiveXYCut.RecursiveXYCutOptions()
-				{
-					MinimumWidth = page.Width / 3.0,
-					DominantFontWidthFunc = letters => letters.Select(l => l.GlyphRectangle.Width).Average(),
-					DominantFontHeightFunc = letters => letters.Select(l => l.GlyphRectangle.Height).Average()
-				});
+var recursiveXYCut = new RecursiveXYCut(new RecursiveXYCut.RecursiveXYCutOptions()
+{
+    MinimumWidth = page.Width / 3.0,
+    DominantFontWidthFunc = letters => letters.Select(l => l.GlyphRectangle.Width).Average(),
+    DominantFontHeightFunc = letters => letters.Select(l => l.GlyphRectangle.Height).Average()
+});
+
+var blocks = recursiveXYCut.GetBlocks(words);
 ```
 
 ### Results
@@ -271,9 +274,9 @@ The method can be tailored by providing a __within line angle__, a __between lin
 ```csharp
 var docstrum = new DocstrumBoundingBoxes(new DocstrumBoundingBoxes.DocstrumBoundingBoxesOptions()
 {
-   WithinLineBounds = new DocstrumBoundingBoxes.AngleBounds(-45, 45),
-   BetweenLineBounds = new DocstrumBoundingBoxes.AngleBounds(35, 170),
-   BetweenLineMultiplier = 1.5
+    WithinLineBounds = new DocstrumBoundingBoxes.AngleBounds(-45, 45),
+    BetweenLineBounds = new DocstrumBoundingBoxes.AngleBounds(35, 170),
+    BetweenLineMultiplier = 1.5
 });
 docstrum.GetBlocks(words);
 ```
