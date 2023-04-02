@@ -269,13 +269,13 @@ The method can be tailored by providing a __within line angle__, a __between lin
 - Here, the within line angle is set to [-45, +45] degree (horizontal angle), the between lines angle is set to [35, 170] degree (vertical angle) and the between line multiplier is 1.5:
 
 ```csharp
-var blocks = DocstrumBoundingBoxes.Instance.GetBlocks(words,
-				new DocstrumBoundingBoxes.DocstrumBoundingBoxesOptions()
-				{
-					WithinLineBounds = new DocstrumBoundingBoxes.AngleBounds(-45, 45),
-					BetweenLineBounds = new DocstrumBoundingBoxes.AngleBounds(35, 170),
-					BetweenLineMultiplier = 1.5
-				});
+var docstrum = new DocstrumBoundingBoxes(new DocstrumBoundingBoxes.DocstrumBoundingBoxesOptions()
+{
+   WithinLineBounds = new DocstrumBoundingBoxes.AngleBounds(-45, 45),
+   BetweenLineBounds = new DocstrumBoundingBoxes.AngleBounds(35, 170),
+   BetweenLineMultiplier = 1.5
+});
+docstrum.GetBlocks(words);
 ```
 
 ### Results
