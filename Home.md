@@ -13,7 +13,7 @@ This wiki contains more detail on various aspects of the public API and the PDF 
 
 This provides an alternative to the commercial libraries such as [SpirePDF](https://www.e-iceblue.com/Introduce/pdf-for-net-introduce.html) or copyleft alternatives such as [iText 7](https://github.com/itext/itext7-dotnet) (AGPL) for some use-cases.
 
-Things you can't do: It should be noted the library does not support use-cases such as:
+Things you can't do: 
 - Converting HTML to PDF or from other document formats to PDF. For HTML to PDF a good quality solution is [wkhtmltopdf](https://wkhtmltopdf.org/).
 - Generating images from PDF pages. If you need this functionality see if [docnet](https://github.com/GowenGit/docnet) or [PDFtoImage](https://github.com/sungaila/PDFtoImage) meets your requirements.
 - Using PdfPig to populate Acroforms (see https://github.com/UglyToad/PdfPig/issues/797)
