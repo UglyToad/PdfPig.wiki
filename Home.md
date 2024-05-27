@@ -65,7 +65,8 @@ byte[] b = builder.Build();
 
 The resulting bytes are a valid PDF document and can be saved to the file system, served from a web server, etc.
 
-You can use document builder to visualise what pdf pig has done for document reading.
+You can use document builder to visualise what pdf pig has done for document reading by copying the pdf and drawing rectangles using bounding boxes information.
+
 ```cs
 using UglyToad.PdfPig;
 using UglyToad.PdfPig.Writer;
