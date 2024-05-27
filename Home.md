@@ -87,7 +87,8 @@ using UglyToad.PdfPig.Writer;
          pageBuilder.DrawRectangle(box.BottomLeft, (decimal)box.Width, (decimal)box.Height);
     }
     
-    builder.ToImage().Display();
+    byte[] b = builder.Build();  
+    // Save to file etc
  }
 ```
 
