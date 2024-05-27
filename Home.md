@@ -96,7 +96,7 @@ using (var document = PdfDocument.Open(sourcePdfPath))
 ```
 
 In this example a more advanced document extraction is performed
-```
+```cs
 //using UglyToad.PdfPig.DocumentLayoutAnalysis.PageSegmenter;
 //using UglyToad.PdfPig.DocumentLayoutAnalysis.ReadingOrderDetector;
 //using UglyToad.PdfPig.DocumentLayoutAnalysis.WordExtractor;
