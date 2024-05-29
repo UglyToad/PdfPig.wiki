@@ -368,6 +368,7 @@ _In addition to [the above], we also define the `BeforeInRendering` relation tha
 ### References
 - Section 5.1 of [_Unsupervised document structure analysis of digital scientific articles_](http://www.know-center.tugraz.at/download_extern/papers/ijdl-2013.pdf) by S. Klampfl, M. Granitzer, K. Jack, R. Kern
 - [_Document Understanding for a Broad Class of Documents_](http://www.cs.rug.nl/~aiellom/publications/ijdar.pdf) by L. Todoran, M. Worring, M. Aiello and C. Monz.
+- Spatial reasoning (Allen’s interval relations) [_Allens_Relations_Wikipedia_](https://en.wikipedia.org/wiki/Allen%27s_interval_algebra)
 
 ### Usage
 #### Simple case
