@@ -18,8 +18,10 @@ The actual content of the image bytes is either:
 
 Where the image is a JPEG decoding the bytes is not supported directly (`IPdfImage.TryGetBytes(out var bytes)` will return false). The `IPdfImage.RawBytes` is a valid JPEG file. Where the image is in PDF format the `RawBytes` are usually the bitmap with one or more PDF filters applied (`FlateDecode` etc.). `IPdfImage.TryGetBytes(out var bytes)` will return the bytes after reversing these filters in PDF format. The actual bytes are then subject to interpretation based on the ColorSpace, the bits per component, width and height in samples, etc.
 
+## Rendering as PNG
 For common image types the `IPdfImage.TryGetPng(out byte[] bytes)` will take the raw bytes, decode the raw data by reversing the filters and convert the resulting PDF bitmap into a valid PNG file. Where PNG creation is successful the resulting bytes can be interpreted as a valid PNG image.
 
+### Additional filters
 PdfPig does not support all filters out of the box. The filters that need external NuGet packages to run are JBIG2, JPX (Jpeg2000) and DCT (Jpg). The following packages are possible choices:
 - https://github.com/BobLd/UglyToad.PdfPig.Filters.Jbig2.PdfboxJbig2
 - https://github.com/BobLd/UglyToad.PdfPig.Filters.Jpx.OpenJpegDotNet
