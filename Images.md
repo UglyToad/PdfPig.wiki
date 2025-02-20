@@ -9,8 +9,6 @@ The images for a page are accessed via the `Page.GetImages()` method which retur
 
 The `IPdfImage` has properties for the placement rectangle of the image on the page `Bounds` as well as the width and the height of the original image, before any PDF transforms are applied (`WidthInSamples` and `HeightInSamples`, where samples are usually pixels).
 
-Since PDF content may define many different ColorSpaces for rendering not all of these are yet supported by PdfPig. Where the ColorSpace is common, e.g. `DeviceGray`, `DeviceRGB`, `DeviceCMYK` decoding of the image to a PNG is supported. Other ColorSpaces are either not supported or only have partial support. `IPdfImage` defines the `ColorSpace` and `ColorSpaceDetails` properties for more information of the active ColorSpace when this image was rendered to the page.
-
 The actual content of the image bytes is either:
 
 + A PDF format bitmap based on the ColorSpace.
