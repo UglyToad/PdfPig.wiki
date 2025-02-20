@@ -22,6 +22,8 @@ Where the image is a JPEG decoding the bytes is not supported directly (`IPdfIma
 For common image types the `IPdfImage.TryGetPng(out byte[] bytes)` will take the raw bytes, decode the raw data by reversing the filters and convert the resulting PDF bitmap into a valid PNG file. Where PNG creation is successful the resulting bytes can be interpreted as a valid PNG image.
 
 ### Additional filters
+You will need PdfPig 0.1.10 or great to add support for additional filters.
+
 PdfPig does not support all filters out of the box. The filters that need external NuGet packages to run are JBIG2, JPX (Jpeg2000) and DCT (Jpg). The following packages are possible choices:
 - https://github.com/BobLd/UglyToad.PdfPig.Filters.Jbig2.PdfboxJbig2
 - https://github.com/BobLd/UglyToad.PdfPig.Filters.Jpx.OpenJpegDotNet
