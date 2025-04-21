@@ -7,7 +7,7 @@ sudo apt install ttf*
 ```
 See [issue](https://github.com/UglyToad/PdfPig/issues/840)
 
-# Some images cannot be extracted
+# Some Images Cannot Be Extracted
 PdfPig does not support all images filters out of the box.
 Filters requiring external implementation are: DCT, JPX and JBIG2. You can either implement your own, or use the following NuGet packages:
 - PdfPig.Filters.Dct.JpegLibrary
@@ -95,7 +95,7 @@ In order to handle duplicate letters, post-process the page's letter collection 
 letters = DuplicateOverlappingTextProcessor.Get(letters);
 ```
 
-# Letters that appear as bold in the document are not marked as bold with PdfPig
+# Bold Letters Are Not Marked As Bold
 See [Duplicate Letters or Words Are Extracted](https://github.com/UglyToad/PdfPig/wiki/FAQ/_edit#duplicate-letters-or-words-are-extracted)
 
 
