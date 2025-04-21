@@ -87,3 +87,15 @@ using (var doc = PdfDocument.Open("my_document.pdf", parsingOption))
 	}
 }
 ```
+# Duplicate Letters or Words Are Extracted
+This is often the case when the document was created using "fake bold" to bold letters. When this is the case, the document creator will duplicate each letter that are supposed to be bold with a slight offset, creating a thicker appearance. When this method is used, the PdfPig letter object will not be flagged as bold.
+
+In order to handle duplicate letters, post-process the page's letter collection with:
+```csharp
+letters = DuplicateOverlappingTextProcessor.Get(letters);
+```
+
+# Letters that appear as bold in the document are not marked as bold with PdfPig
+See [Duplicate Letters or Words Are Extracted](https://github.com/UglyToad/PdfPig/wiki/FAQ/_edit#duplicate-letters-or-words-are-extracted)
+
+
