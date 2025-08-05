@@ -43,7 +43,6 @@ public sealed class MyFilterProvider : BaseFilterProvider
         var ascii85 = new Ascii85Filter();
         var asciiHex = new AsciiHexDecodeFilter();
         var ccitt = new CcittFaxDecodeFilter();
-        var dct = new DctDecodeFilter();
         var flate = new FlateFilter();
         var runLength = new RunLengthFilter();
         var lzw = new LzwFilter();
