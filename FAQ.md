@@ -15,7 +15,7 @@ If you already have applied the below solution and images are still missing, it 
 Filters requiring external implementation are: DCT, JPX and JBIG2. You can either implement your own, or use the following NuGet packages:
 - PdfPig.Filters.Dct.JpegLibrary
 - PdfPig.Filters.Jbig2.PdfboxJbig2
-- PdfPig.Filters.Jpx.OpenJpegDotNet
+- PdfPig.Filters.Jpx.OpenJpeg
 
 Once the Nuget packages are added, use the following:
 ```csharp
