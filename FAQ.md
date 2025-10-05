@@ -84,7 +84,10 @@ using (var doc = PdfDocument.Open("my_document.pdf", parsingOption))
 		foreach (var pdfImage in page.GetImages())
 		{
 			// Process your images, e.g.:
-			File.WriteAllBytes($"image_{i++}.png", bytes);
+			if (pdfImage.TryGetPng(out byte[] bytes))
+			{
+				File.WriteAllBytes($"image_{i++}.png", bytes);
+			}
 		}
 	}
 }
