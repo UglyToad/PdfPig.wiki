@@ -7,6 +7,22 @@ sudo apt install ttf*
 ```
 See [issue](https://github.com/UglyToad/PdfPig/issues/840)
 
+In Dockerfile:
+```bash
+# 🧩 Install necessary TTF fonts (PdfPig will use them)
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+    fontconfig \
+    fonts-dejavu \
+    fonts-liberation \
+    fonts-liberation2 && \
+    fc-cache -fv && \
+    # Verify Liberation fonts installed, fail build if not found
+    fc-list | grep -i liberation || (echo "Liberation fonts not found!" && exit 1) && \
+    rm -rf /var/lib/apt/lists/*
+```
+See [issue](https://github.com/UglyToad/PdfPig/issues/1200)
+
 # Some Images Cannot Be Extracted
 PdfPig does not support all images filters out of the box.
 
