@@ -36,7 +36,7 @@ Accessed via ```letter.Location```.
 
 This is the smallest rectangle (```PdfRectangle```) which completely contains the visible glyph outline. As above in the letter 'g' the bottom of this rectangle may be below the location (the baseline is the blue horizontal line) and the may extend above it. The width of this rectangle is the actual width occupied by the glyph on-screen.
 
-Accessed via ```letter.GlyphRectangle```.
+Accessed via ```letter.BoundingBox```.
 
 ### Width ###
 
